@@ -1,7 +1,6 @@
 public import Byte
 public import Email_Sending
-public import Email_Standard
-import EmailAddress_Standard
+public import Email
 public import HTTP
 public import HTTP_Client
 public import Lettermint

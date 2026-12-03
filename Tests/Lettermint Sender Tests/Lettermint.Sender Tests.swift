@@ -1,7 +1,6 @@
 import Byte
-import EmailAddress_Standard
+import Email
 import Lettermint_Sender
-import Email_Standard
 import HTTP
 import HTTP_Client
 import RFC_5322
@@ -13,8 +12,8 @@ import Testing
 struct `Lettermint.Sender Tests` {
     static func letter() throws -> Email {
         try Email(
-            to: [EmailAddress("person@example.com")],
-            from: EmailAddress("sender@example.com"),
+            to: [Email.Address("person@example.com")],
+            from: Email.Address("sender@example.com"),
             subject: "Code: 1234",
             text: "Hello.",
             date: IETF.RFC.`5322`.DateTime(secondsSinceEpoch: 1_609_459_200)

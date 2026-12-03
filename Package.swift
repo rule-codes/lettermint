@@ -17,8 +17,6 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/lettermint-co-api", branch: "main"),
         .package(url: "https://github.com/rule-codes/email", branch: "main"),
-        .package(url: "https://github.com/rule-codes/email-standard", branch: "main"),
-        .package(url: "https://github.com/rule-codes/emailaddress-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-client", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -32,8 +30,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Lettermint", package: "lettermint-co-api"),
                 .product(name: "Email Sending", package: "email"),
-                .product(name: "Email Standard", package: "email-standard"),
-                .product(name: "EmailAddress Standard", package: "emailaddress-standard"),
+                .product(name: "Email", package: "email"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "Byte", package: "byte"),
@@ -45,8 +42,7 @@ let package = Package(
             name: "Lettermint Sender Tests",
             dependencies: [
                 .target(name: "Lettermint Sender"),
-                .product(name: "Email Standard", package: "email-standard"),
-                .product(name: "EmailAddress Standard", package: "emailaddress-standard"),
+                .product(name: "Email", package: "email"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "Byte", package: "byte"),
