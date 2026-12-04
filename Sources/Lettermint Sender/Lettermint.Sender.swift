@@ -35,9 +35,11 @@ extension Lettermint.Sender {
         case .text(let bytes, _):
             text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
             html = nil
+
         case .html(let bytes, _):
             text = nil
             html = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+
         case .multipart:
             throw Email.Undelivered("Lettermint takes a text or an HTML body, not a multipart one")
         }
