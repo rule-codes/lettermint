@@ -28,14 +28,14 @@ let package = Package(
         .target(
             name: "Lettermint Sender",
             dependencies: [
-                .product(name: "Lettermint", package: "lettermint-co-api"),
+                .product(name: "Lettermint API", package: "lettermint-co-api"),
                 .product(name: "Email Sending", package: "email"),
                 .product(name: "Email", package: "email"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(
@@ -46,8 +46,8 @@ let package = Package(
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
     ],
