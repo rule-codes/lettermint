@@ -43,7 +43,7 @@ extension Lettermint.Sender {
         case .multipart:
             throw Email.Undelivered("Lettermint takes a text or an HTML body, not a multipart one")
         }
-        let send = Lettermint.Send(
+        let send = Lettermint.API.Send(
             from: letter.from.description,
             to: letter.to.map(\.description),
             subject: letter.subject,
@@ -53,9 +53,9 @@ extension Lettermint.Sender {
         )
         return IETF.RFC.`9110`.Message.Request(
             method: .post,
-            target: .resource(IETF.RFC.`3986`.URI(unchecked: "https://" + Lettermint.host + Lettermint.Send.path)),
+            target: .resource(IETF.RFC.`3986`.URI(unchecked: "https://" + Lettermint.API.host + Lettermint.API.Send.path)),
             headers: [
-                IETF.RFC.`9110`.Field(name: .init(unchecked: Lettermint.token), value: .init(unchecked: token)),
+                IETF.RFC.`9110`.Field(name: .init(unchecked: Lettermint.API.token), value: .init(unchecked: token)),
                 IETF.RFC.`9110`.Field(name: .init(unchecked: "Content-Type"), value: .init(unchecked: "application/json")),
                 IETF.RFC.`9110`.Field(name: .init(unchecked: "Accept"), value: .init(unchecked: "application/json")),
             ],
