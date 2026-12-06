@@ -3,9 +3,9 @@ public import Email
 public import Email_Sending
 public import HTTP
 public import HTTP_Client
-public import Lettermint_API
 import IETF_RFC_3986
 public import IETF_RFC_9110
+public import Lettermint_API
 
 extension Lettermint {
     /// A sender that hands each letter to Lettermint's API over an HTTP client.

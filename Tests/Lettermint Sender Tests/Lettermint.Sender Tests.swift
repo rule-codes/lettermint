@@ -2,9 +2,9 @@ import Byte
 import Email
 import HTTP
 import HTTP_Client
-import Lettermint_Sender
 import IETF_RFC_5322
 import IETF_RFC_9110
+import Lettermint_Sender
 import Synchronization
 import Testing
 
