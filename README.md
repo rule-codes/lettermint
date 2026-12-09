@@ -1,6 +1,6 @@
 # lettermint
 
-Use this package when a program sends its mail through Lettermint. `Lettermint.Sender` is an `Email.Sender` from swift-email: it turns each letter into the request swift-lettermint-co-api describes and posts it over an `HTTP.Client` from swift-http-client.
+Use this package when a program sends its mail through Lettermint. `Lettermint.Sender` is an `Email.Sender` from email: it turns each letter into the request lettermint-co-api describes and posts it over an `HTTP.Client` from http-client.
 
 ## Laws
 
