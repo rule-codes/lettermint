@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "Lettermint", targets: ["Lettermint"]),
         .library(name: "Lettermint HTTP Client", targets: ["Lettermint HTTP Client"]),
         .library(name: "Lettermint Sender", targets: ["Lettermint Sender"]),
+        .library(name: "Lettermint Test Support", targets: ["Lettermint Test Support"]),
     ],
     traits: [
         .trait(name: "HTTPClient", description: "Lettermint HTTP Client: the origin and the token header over http-client"),
@@ -77,11 +78,21 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
+        .target(
+            name: "Lettermint Test Support",
+            dependencies: [
+                .target(name: "Lettermint"),
+                .product(name: "Interface Test Support", package: "interface"),
+            ]
+        ),
         .testTarget(
             name: "Lettermint Tests",
             dependencies: [
                 .target(name: "Lettermint"),
                 .target(name: "Lettermint HTTP Client"),
+                .target(name: "Lettermint Test Support"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
